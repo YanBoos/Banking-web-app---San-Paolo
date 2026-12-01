@@ -1,0 +1,60 @@
+﻿@model Customer
+@{
+    ViewData["Title"] = "Your accounts";
+    var totalBalance = Model.Accounts.Sum(account => account.Balance);
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h1>Good to see you, @Model.Name</h1>
+        <p class="page-intro">Here’s what’s happening with your money.</p>
+    </div>
+</section>
+
+<section class="balance-card">
+    <div class="balance-copy">
+        <span class="balance-label">TOTAL BALANCE</span>
+        <div class="total-balance">@totalBalance.ToString("C")</div>
+        <span class="balance-caption">Across @Model.Accounts.Count account@(Model.Accounts.Count == 1 ? "" : "s")</span>
+    </div>
+    <span class="balance-art" aria-hidden="true">✳</span>
+</section>
+
+<section class="accounts-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR MONEY</p>
+            <h2>Your accounts</h2>
+        </div>
+        <a class="text-link" asp-action="Savings">Manage savings <span>→</span></a>
+    </div>
+    <div class="account-grid">
+        @foreach (var account in Model.Accounts)
+        {
+            <article class="account-card">
+                <div class="account-card-top">
+                    <span class="account-icon">@(account.AccountType == "Savings" ? "◇" : "◫")</span>
+                    <span class="account-type">@account.AccountType</span>
+                    <span class="account-status">ACTIVE</span>
+                </div>
+                <p class="account-number">Account ending in @account.AccountNumber[^Math.Min(4, account.AccountNumber.Length)..]</p>
+                <div class="account-balance">@account.Balance.ToString("C")</div>
+                <p class="account-balance-caption">Available balance</p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="quick-actions">
+    <a class="action-card" asp-action="Savings">
+        <span class="action-icon savings-icon">＋</span>
+        <span><strong>Grow your savings</strong><small>Open a savings account</small></span>
+        <span class="action-arrow">→</span>
+    </a>
+    <a class="action-card" asp-action="Transfer">
+        <span class="action-icon transfer-icon">↗</span>
+        <span><strong>Move your money</strong><small>Make a transfer</small></span>
+        <span class="action-arrow">→</span>
+    </a>
+</section>

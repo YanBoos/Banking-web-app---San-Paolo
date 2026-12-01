@@ -1,0 +1,44 @@
+﻿@model Customer
+@{
+    ViewData["Title"] = "Savings accounts";
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">SAVE FOR WHAT’S NEXT</p>
+        <h1>Savings accounts</h1>
+        <p class="page-intro">Set money aside and keep your goals in sight.</p>
+    </div>
+</section>
+
+@if (TempData["Notice"] is string notice)
+{
+    <div class="notice-success" role="status">@notice</div>
+}
+
+<div class="account-grid">
+    @foreach (var account in Model.Accounts.Where(account => account.AccountType == "Savings"))
+    {
+        <article class="account-card">
+            <div class="account-card-top">
+                <span class="account-icon">◇</span>
+                <span class="account-type">Savings</span>
+                <span class="account-status">ACTIVE</span>
+            </div>
+            <p class="account-number">Account ending in @account.AccountNumber[^Math.Min(4, account.AccountNumber.Length)..]</p>
+            <div class="account-balance">@account.Balance.ToString("C")</div>
+            <p class="account-balance-caption">Available balance</p>
+        </article>
+    }
+</div>
+
+<section class="create-account-card">
+    <div>
+        <span class="action-icon savings-icon">＋</span>
+        <h2>Start a new savings account</h2>
+        <p>Open another savings account to organize money for a specific goal.</p>
+    </div>
+    <form asp-action="CreateSavings" method="post">
+        <button class="button-primary" type="submit">Create savings account <span>→</span></button>
+    </form>
+</section>

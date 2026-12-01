@@ -1,0 +1,16 @@
+[
+  {
+    "Id": "79e7e957-2b96-4903-bbfb-18d3046aea64",
+    "Name": "Yan Boos",
+    "Email": "yan@test.com",
+    "PasswordHash": "210000.s181rEW5Ytyegfw4RhsnmA==.1gRttkk/xhqu6pVPWktfqaq5XHQrwpVwx/cyDrKiAv0=",
+    "Accounts": [
+      {
+        "AccountNumber": "792614390",
+        "Balance": 0,
+        "AccountType": "Checking",
+        "CustomerId": "79e7e957-2b96-4903-bbfb-18d3046aea64"
+      }
+    ]
+  }
+]

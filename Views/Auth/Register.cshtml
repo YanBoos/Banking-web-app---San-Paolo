@@ -1,0 +1,39 @@
+﻿@model RegisterViewModel
+@{
+    ViewData["Title"] = "Create an account";
+}
+
+<section class="auth-card">
+    <p class="eyebrow">YOUR MONEY, YOUR WAY</p>
+    <h1>Open your account</h1>
+    <p class="auth-intro">Create your profile and your first checking account.</p>
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Full name</label>
+            <input asp-for="Name" class="form-control" autocomplete="name" placeholder="Your name" />
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email address</label>
+            <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+            <span asp-validation-for="Email" class="field-error"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">Password</label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" placeholder="At least 8 characters" />
+            <span asp-validation-for="Password" class="field-error"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="ConfirmPassword" class="form-label">Confirm password</label>
+            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Enter your password again" />
+            <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+        </div>
+        <button class="button-primary button-wide" type="submit">Create account <span>→</span></button>
+    </form>
+    <p class="auth-switch">Already have an account? <a asp-action="Login">Sign in</a></p>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

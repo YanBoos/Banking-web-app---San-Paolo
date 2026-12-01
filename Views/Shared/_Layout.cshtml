@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - San Paolo</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BankingApp.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @if (Context.Session.GetString(BankingApp.Web.Controllers.AuthController.CustomerIdSessionKey) is not null)
+    {
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="brand" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">S</span>
+                    <span>San Paolo<span class="brand-subtitle">BANCO PAULISTANO</span></span>
+                </a>
+                <div class="menu-label">YOUR MONEY</div>
+                <nav class="side-nav" aria-label="Main menu">
+                    <a asp-controller="Home" asp-action="Index" class="side-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
+                        <span class="nav-icon">◫</span> Check balance
+                    </a>
+                    <a asp-controller="Home" asp-action="Savings" class="side-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Savings" ? "active" : "")">
+                        <span class="nav-icon">◇</span> Create savings account
+                    </a>
+                    <a asp-controller="Home" asp-action="Transfer" class="side-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Transfer" ? "active" : "")">
+                        <span class="nav-icon">↗</span> Transfer money
+                    </a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <div class="secure-note"><span>●</span> Your banking, made simple</div>
+                    <form asp-controller="Auth" asp-action="Logout" method="post">
+                        <button class="side-link sign-out" type="submit"><span class="nav-icon">↪</span> Sign out</button>
+                    </form>
+                </div>
+            </aside>
+            <main class="main-content">
+                <div class="topline">
+                    <span>PERSONAL BANKING</span>
+                    <span class="secure-indicator"><span>●</span> Secure session</span>
+                </div>
+                @RenderBody()
+            </main>
+        </div>
+    }
+    else
+    {
+        <main class="auth-shell">
+            <a class="brand auth-brand" asp-controller="Auth" asp-action="Login">
+                <span class="brand-mark">S</span>
+                <span>San Paolo<span class="brand-subtitle">BANCO PAULISTANO</span></span>
+            </a>
+            @RenderBody()
+            <div class="auth-footnote">Simple, secure banking for your everyday life.</div>
+        </main>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
